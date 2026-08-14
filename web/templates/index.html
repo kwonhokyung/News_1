@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 트렌드 뉴스레터 자동화</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <h1>🗞️ AI 트렌드 뉴스레터 자동화 파이프라인</h1>
+    <p class="subtitle">키워드 수집 → 초안 작성 → 문체 정제 → 마크다운 저장</p>
+  </header>
+
+  <main class="layout">
+    <section class="panel">
+      <div class="panel-header">
+        <h2>파이프라인 실행</h2>
+        <button id="runBtn" class="run-btn">▶ 지금 실행</button>
+      </div>
+
+      <ol class="stage-list" id="stageList">
+        <li class="stage" data-stage="collecting">
+          <span class="stage-icon">⏺</span>
+          <span class="stage-name">1. 키워드 수집</span>
+          <span class="stage-status">대기</span>
+        </li>
+        <li class="stage" data-stage="drafting">
+          <span class="stage-icon">⏺</span>
+          <span class="stage-name">2. 초안 작성</span>
+          <span class="stage-status">대기</span>
+        </li>
+        <li class="stage" data-stage="refining">
+          <span class="stage-icon">⏺</span>
+          <span class="stage-name">3. 문체 정제</span>
+          <span class="stage-status">대기</span>
+        </li>
+        <li class="stage" data-stage="saving">
+          <span class="stage-icon">⏺</span>
+          <span class="stage-name">4. 마크다운 저장</span>
+          <span class="stage-status">대기</span>
+        </li>
+      </ol>
+
+      <div class="log-box" id="logBox">
+        <p class="log-empty">실행 로그가 여기에 표시됩니다.</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>뉴스레터 미리보기</h2>
+        <span id="charCount" class="char-count"></span>
+      </div>
+      <div class="preview-box" id="previewBox">
+        <p class="preview-empty">아직 생성된 뉴스레터가 없습니다. 왼쪽에서 파이프라인을 실행해보세요.</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>지난 뉴스레터</h2>
+        <button id="refreshListBtn" class="secondary-btn">새로고침</button>
+      </div>
+      <ul class="archive-list" id="archiveList">
+        <li class="archive-empty">저장된 뉴스레터가 없습니다.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

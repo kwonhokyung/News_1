@@ -1,0 +1,176 @@
+:root {
+  --bg: #0f1420;
+  --panel: #171d2b;
+  --border: #2a3145;
+  --text: #e6e9f0;
+  --muted: #8b93a7;
+  --accent: #6c8cff;
+  --ok: #3ddc97;
+  --err: #ff6b6b;
+  --run: #ffc857;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Pretendard, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.topbar {
+  padding: 28px 32px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar h1 {
+  margin: 0 0 6px;
+  font-size: 22px;
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  grid-template-rows: auto auto;
+  gap: 20px;
+  padding: 24px 32px 48px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.layout .panel:nth-child(3) {
+  grid-column: 1 / -1;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.panel-header h2 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.run-btn, .secondary-btn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.run-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.secondary-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.stage-list {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stage {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.stage-icon { font-size: 12px; color: var(--muted); }
+.stage-status { margin-left: auto; font-size: 12px; color: var(--muted); }
+
+.stage.running .stage-icon { color: var(--run); }
+.stage.running .stage-status { color: var(--run); }
+.stage.done .stage-icon { color: var(--ok); }
+.stage.done .stage-status { color: var(--ok); }
+.stage.error .stage-icon { color: var(--err); }
+.stage.error .stage-status { color: var(--err); }
+
+.log-box {
+  background: #0b0f18;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  height: 220px;
+  overflow-y: auto;
+  font-family: "SF Mono", Menlo, monospace;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.log-box p { margin: 2px 0; }
+.log-empty, .preview-empty, .archive-empty { color: var(--muted); font-size: 13px; }
+
+.char-count {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.preview-box {
+  background: #0b0f18;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px 20px;
+  max-height: 480px;
+  overflow-y: auto;
+  line-height: 1.6;
+}
+
+.preview-box h1 { font-size: 19px; }
+.preview-box h2 { font-size: 16px; color: var(--accent); margin-top: 18px; }
+.preview-box h3 { font-size: 14px; margin-top: 12px; }
+.preview-box p { font-size: 14px; color: var(--text); }
+
+.archive-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.archive-list li:not(.archive-empty) {
+  background: #0b0f18;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.archive-list li:not(.archive-empty):hover {
+  border-color: var(--accent);
+}
